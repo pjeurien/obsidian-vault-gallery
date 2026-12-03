@@ -1,0 +1,10 @@
+{
+  "id": "vault-gallery",
+  "name": "Vault Gallery",
+  "version": "0.1.0",
+  "minAppVersion": "1.0.0",
+  "description": "Right-click any folder in the file explorer to browse its images in a responsive masonry gallery in the main workspace.",
+  "author": "Patrick",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}
