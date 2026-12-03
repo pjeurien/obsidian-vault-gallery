@@ -577,7 +577,5 @@ module.exports = class FolderImageMasonryPlugin extends Plugin {
     this.app.workspace.revealLeaf(leaf);
   }
 
-  onunload() {
-    this.app.workspace.detachLeavesOfType(VIEW_TYPE);
-  }
+  onunload() {}
 };
