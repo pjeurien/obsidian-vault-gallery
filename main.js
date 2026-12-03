@@ -131,9 +131,9 @@ class FolderImageMasonryView extends ItemView {
   }
 
   async onOpen() {
-    this.addAction("refresh-cw", "Refresh images", () => this.forceRefresh());
     this.contentEl.empty();
     this.contentEl.addClass("fim-view");
+    this.addAction("refresh-cw", "Refresh gallery", () => this.forceRefresh());
     this.render();
   }
 
@@ -200,12 +200,6 @@ class FolderImageMasonryView extends ItemView {
       text: folder.path || "Vault Root",
     });
     const countBadge = titleRow.createSpan({ cls: "fim-count" });
-    const headerRefresh = titleRow.createEl("button", {
-      cls: "fim-refresh-btn",
-      text: "⟳ Refresh",
-      attr: { title: "Reload images from disk" },
-    });
-    headerRefresh.addEventListener("click", () => this.forceRefresh());
 
     const controls = header.createDiv({ cls: "fim-controls" });
 
@@ -495,28 +489,32 @@ class FolderImageMasonryView extends ItemView {
       });
     }
 
-    window.addEventListener("keydown", this._onKeyDown);
+    window.addEventListener("keydown", this._onKeyDown, true);
   }
 
   handleLightboxKey(e) {
     if (!this.lightboxEl) return;
     if (e.key === "Escape") {
       e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
       this.closeLightbox();
     } else if (e.key === "ArrowLeft" && this.currentImages.length > 1) {
       e.preventDefault();
+      e.stopPropagation();
       this.openLightbox(
         (this.lightboxIndex - 1 + this.currentImages.length) %
           this.currentImages.length
       );
     } else if (e.key === "ArrowRight" && this.currentImages.length > 1) {
       e.preventDefault();
+      e.stopPropagation();
       this.openLightbox((this.lightboxIndex + 1) % this.currentImages.length);
     }
   }
 
   closeLightbox() {
-    window.removeEventListener("keydown", this._onKeyDown);
+    window.removeEventListener("keydown", this._onKeyDown, true);
     if (this.lightboxEl) {
       this.lightboxEl.remove();
       this.lightboxEl = null;
